@@ -2,7 +2,7 @@
 
 **International Economics Olympiad · Shenzhen, 2026 · 24-hour timed final**
 
-I built the original Monte Carlo model during the IEO's timed 24-hour case-study final in Shenzhen. The task was to develop and evaluate a proposed green-hydrogen investment in Teesside, balancing industrial decarbonisation, investor viability and public-sector expenditure.
+I built the original Monte Carlo model during the IEO's timed 24-hour case-study final in Shenzhen. My proposal focused on developing and evaluating a green-hydrogen investment in Teesside, balancing industrial decarbonisation, investor viability and public-sector expenditure.
 
 After the competition, I returned to the model to understand where my assumptions were too optimistic and what needed to be improved. I subsequently presented the proposal to the Conservative Party's shadow energy lead. The presentation was a policy proposal, not an endorsement or a decision to fund the project.
 
