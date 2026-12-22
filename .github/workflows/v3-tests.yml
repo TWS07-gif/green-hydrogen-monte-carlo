@@ -1,0 +1,26 @@
+name: V3 contract tests
+on:
+  push:
+    branches: [main]
+    paths: ['v3/**', '.github/workflows/v3-tests.yml']
+  pull_request:
+    branches: [main]
+    paths: ['v3/**', '.github/workflows/v3-tests.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v
+        working-directory: v3
+      - run: |
+          python3 run_scenarios.py
+          python3 paired_monte_carlo.py
+          git diff --exit-code -- comparison.csv scenario_results.csv paired_sensitivity.csv
+        working-directory: v3
