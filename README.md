@@ -1,19 +1,32 @@
-# Teesside green hydrogen | Bayesian scenario model
+# Teesside green hydrogen | IEO 2026 case study
 
-A Python and Jupyter Notebook experiment exploring the uncertainty of financing a hypothetical large-scale green hydrogen development in Teesside.
+**International Economics Olympiad · Shenzhen, 2026 · 24-hour timed final**
 
-**Status:** educational scenario model, not an investment valuation or forecast of actual government obligations.
+I built the original Monte Carlo model during the IEO's timed 24-hour case-study final in Shenzhen. The task was to develop and evaluate a proposed green-hydrogen investment in Teesside, balancing industrial decarbonisation, investor viability and public-sector expenditure.
 
-[Open notebook in Colab](https://colab.research.google.com/github/TWS07-gif/green-hydrogen-monte-carlo/blob/main/hydrogen_monte_carlo.ipynb) · [Python model](hydrogen_monte_carlo.py) · [Assumptions and limitations](MODEL_NOTES.md)
+After the competition, I returned to the model to understand where my assumptions were too optimistic and what needed to be improved. I subsequently presented the proposal to the Conservative Party's shadow energy lead. The presentation was a policy proposal, not an endorsement or a decision to fund the project.
 
-## What I explored
+**Status:** educational scenario research. Neither version is an investment valuation, a signed contract or a forecast of actual government obligations.
 
-- A 9.5 GW hypothetical electrolyser fleet, with assumed installed capital cost of £14.25bn.
-- How uncertain prices, discount rates, inflation and utilisation affect 15-year cashflow estimates.
-- Four Metropolis–Hastings chains, 100,000 retained samples, with convergence checks and visualisations.
-- The effect of a bounded market-price stress scenario on simulated clawback.
+[Run the notebook in Colab](https://colab.research.google.com/github/TWS07-gif/green-hydrogen-monte-carlo/blob/main/hydrogen_monte_carlo.ipynb) · [Python model](hydrogen_monte_carlo.py) · [Assumptions and limitations](MODEL_NOTES.md)
 
-The implementation separates parameter sampling from the forward cashflow simulation.
+## From a 24-hour case to a more rigorous model
+
+| Decision | Earlier model | Later revision |
+| --- | --- | --- |
+| Uncertainty | 10,000 Monte Carlo draws from triangular distributions | Four Metropolis–Hastings chains, 100,000 retained draws; diagnostics to check sampling |
+| Capital cost | £2.8bn fleet assumption (about £295/kW) | £14.25bn scenario (assumed £1,500/kW installed) |
+| Utilisation | Fixed annual volume assumption | Capacity-factor range of 45–60%, with a 50% central case |
+| Market shocks | Limited treatment of the market-price downside | Explicit bounded two-regime stress and illustrative clawback |
+| Carbon value | Simplified displacement baseline | Restrict the calculation to assumed industrial displacement rather than all production |
+
+[Earlier committed model](https://github.com/TWS07-gif/green-hydrogen-monte-carlo/blob/18ab6dd87565cc9d13befbc6dd9375e679d2bbd0/hydrogen_monte_carlo.py) · [Revision and test record (PR #1)](https://github.com/TWS07-gif/green-hydrogen-monte-carlo/pull/1)
+
+The later revision used AI-assisted coding; the original competition model and subsequent review address the same economic question. The historical code and pull request are retained so the evolution can be inspected.
+
+## What the model does
+
+It explores a hypothetical 9.5 GW electrolyser fleet and the sensitivity of a 15-year public-support cashflow to uncertain prices, discount rates, inflation and utilisation.
 
 ```mermaid
 flowchart LR
@@ -23,28 +36,30 @@ flowchart LR
  D --> E[Diagnostics and sensitivity]
 ```
 
-The figure below is produced by the original illustrative model, **not** a forecast or verified contractual CfD result.
+![Saved diagnostics from the illustrative scenario model; not a validated policy forecast](mcmc_diagnostics.png)
 
 ## What I learned
 
-- A plausible-looking output is not evidence that the underlying financial assumptions are correct.
-- Changing a market-price distribution's tail can materially change simulated cashflows.
-- A single market benchmark updates only the parity parameter; the other parameters remain prior-driven.
-- Convergence diagnostics check the sampler, not whether the model predicts the real world.
+The most important lesson wasn't how to make the simulation more complex. It was understanding **which assumptions control the answer**, and that precision in the code cannot compensate for a flawed economic model.
 
-![Model diagnostic plots](mcmc_diagnostics.png)
+- A capital-cost assumption can dominate the investment case.
+- The tail of the market-price distribution changes the outcome materially.
+- A single market benchmark only informs one parameter; the remaining parameters are prior-driven.
+- Convergence diagnostics show that a sampler is consistent, not that the real-world cashflows are predicted correctly.
 
-## What's unresolved
+## What I would improve next
 
-The current code uses a simplified subsidy formula and electricity-input volumes. It does **not** implement the full UK Low Carbon Hydrogen Agreement or validate the economics from real projects. The actual scheme calculates support using strike/reference prices and qualifying hydrogen quantities. The next step would be to model the actual contract, correct energy units, and test assumptions against better data.
+The current code still uses a simplified subsidy formula and electricity-input volumes. It does **not** implement the full UK Low Carbon Hydrogen Agreement. The actual scheme uses qualifying hydrogen quantities and a strike/reference-price difference.
+
+A further version should model the contractual support calculation explicitly, separate electricity input from hydrogen energy sold, and validate the inputs against real project-level cost and offtake data. Keep that version separate from the original case-study record and report the results side by side, even if the policy conclusion changes.
 
 [Detailed scenario inputs and sources](MODEL_NOTES.md) · [Official UK hydrogen business model](https://www.gov.uk/government/publications/hydrogen-production-business-model)
 
-## Run
+## Reproduce the current scenario
 
 ```bash
 python -m pip install numpy matplotlib
 python hydrogen_monte_carlo.py
 ```
 
-The seeded script prints the conditional results and writes the diagnostic plot; the notebook provides an interactive version. The published figure is a saved model output. The model has not been validated against real cashflows.
+The script uses a fixed seed, prints conditional simulation results and regenerates the diagnostic figure. The notebook provides an interactive version. Results remain conditional on the assumptions.
