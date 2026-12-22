@@ -10,6 +10,16 @@ After the competition, I returned to the model to understand where my assumption
 
 [Run the notebook in Colab](https://colab.research.google.com/github/TWS07-gif/green-hydrogen-monte-carlo/blob/main/hydrogen_monte_carlo.ipynb) · [Python model](hydrogen_monte_carlo.py) · [Assumptions and limitations](MODEL_NOTES.md)
 
+## Model versions
+
+| Version | Purpose |
+| --- | --- |
+| [V1 — competition Monte Carlo](https://github.com/TWS07-gif/green-hydrogen-monte-carlo/blob/18ab6dd87565cc9d13befbc6dd9375e679d2bbd0/hydrogen_monte_carlo.py) | Original fixed-volume, simplified policy scenario. |
+| [V2 — revised Bayesian MCMC](hydrogen_monte_carlo.py) | Improved assumptions and uncertainty modelling; policy mechanism still illustrative. |
+| [V3 — contract-based correction](v3/README.md) | **Newest research:** implements the actual HAR1 core Difference Amount using sold hydrogen HHV, checks published contract inputs, and provides 23 tests and paired scenario comparison. |
+
+V3 changes the central illustrative discounted amount from **£4.37bn to £53.32bn** after correcting energy units and support rates. This is a difference between scenarios, **not a forecast of taxpayer cost**. Version 3 remains a partial contract model and lacks actual project billing data. Earlier scripts and results are unchanged.
+
 ## From a 24-hour case to a more rigorous model
 
 | Decision | Earlier model | Later revision |
@@ -47,7 +57,7 @@ The most important lesson wasn't how to make the simulation more complex. It was
 - A single market benchmark only informs one parameter; the remaining parameters are prior-driven.
 - Convergence diagnostics show that a sampler is consistent, not that the real-world cashflows are predicted correctly.
 
-## What I would improve next
+## What was still unresolved in V2
 
 The current code still uses a simplified subsidy formula and electricity-input volumes. It does **not** implement the full UK Low Carbon Hydrogen Agreement. The actual scheme uses qualifying hydrogen quantities and a strike/reference-price difference.
 
