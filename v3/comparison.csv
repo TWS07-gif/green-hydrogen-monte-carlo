@@ -1,0 +1,4 @@
+stage,annual_gbp,pv_15_year_gbp
+v2 deterministic formula + electricity input,381262388.93,4374916685.37
+HHV output corrected; legacy rate retained for comparison,300350037.5,3446462144.37
+v3 HHV + LCHA Difference Amount,4646484675.0,53317567961.46
