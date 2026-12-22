@@ -13,7 +13,17 @@ A Python and Jupyter Notebook experiment exploring the uncertainty of financing 
 - Four Metropolis–Hastings chains, 100,000 retained samples, with convergence checks and visualisations.
 - The effect of a bounded market-price stress scenario on simulated clawback.
 
-The implementation separates the parameter-sampling stage from the forward cashflow simulation.
+The implementation separates parameter sampling from the forward cashflow simulation.
+
+```mermaid
+flowchart LR
+ A[Assumed inputs] --> B[Bayesian sampling]
+ B --> C[Simulated cashflows]
+ C --> D[NPV distribution]
+ D --> E[Diagnostics and sensitivity]
+```
+
+The figure below is produced by the original illustrative model, **not** a forecast or verified contractual CfD result.
 
 ## What I learned
 
@@ -37,4 +47,4 @@ python -m pip install numpy matplotlib
 python hydrogen_monte_carlo.py
 ```
 
-The seeded script prints results and writes the diagnostic plot; the notebook provides an interactive version. Results are conditional on the assumptions.
+The seeded script prints the conditional results and writes the diagnostic plot; the notebook provides an interactive version. The published figure is a saved model output. The model has not been validated against real cashflows.
